@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- ENXUGA PDF v4.0 · © Bruno Eugênio Teixeira dos Santos Chavante · Todos os direitos reservados. Não modificar.
+     Bibliotecas embutidas (sem rede): PDF.js __PDFJS_VERSION__ (Apache-2.0), pdf-lib __PDFLIB_VERSION__ (MIT),
+     qpdf via @neslinesli93/qpdf-wasm __QPDF_WASM_VERSION__ (qpdf: Apache-2.0; empacotamento: ISC).
+     Avisos de licença completos no fim deste arquivo. -->
+<meta name="author" content="Bruno Chavante">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob: 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ENXUGA PDF</title>
+<style>
+:root{--g1:#003F2A;--g2:#00A443;--bg:#F4F6F5;--tx:#12201a;--mu:#5b6b63;--bd:#d5dcd8;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1612;--tx:#e8f0ec;--mu:#9fb0a8;--bd:#2a3a32;--card:#14211b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+header{background:var(--g1);color:#fff;padding:16px}
+.ht{display:flex;align-items:center;gap:14px;max-width:728px;margin:0 auto}
+.lg{width:52px;height:52px;flex:none;padding:7px;background:rgba(255,255,255,.1);border-radius:14px}
+.hn{font-size:1.4rem;font-weight:800;line-height:1.2}
+.hs{opacity:.85;font-size:.9rem;margin-top:2px}
+.priv{background:var(--g2);color:#fff;text-align:center;font-size:.78rem;font-weight:700;padding:8px 12px}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:clamp(1.4rem,5vw,2rem);margin:0 0 6px;text-align:center;color:var(--g1)}
+@media(prefers-color-scheme:dark){h1,#rt{color:#7be3a3}}
+.sub{text-align:center;color:var(--mu);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+#drop{border:2px dashed var(--g2);text-align:center;padding:40px 16px;cursor:pointer}
+#drop.over{background:rgba(0,164,67,.1)}
+#drop:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.btn{background:var(--g2);color:#fff;border:0;border-radius:10px;padding:14px 24px;font-weight:800;font-size:1rem;cursor:pointer;min-height:48px}
+.btn:hover{background:#008a38}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--g1);border:2px solid var(--g1)}
+@media(prefers-color-scheme:dark){.btn.alt{color:#7be3a3;border-color:#7be3a3}}
+.hide{display:none!important}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;width:0;background:var(--g2);transition:width .15s}
+.err{background:#fdecea;color:#7a1c14;border-radius:10px;padding:12px;margin-top:14px}
+@media(prefers-color-scheme:dark){.err{background:#3a1712;color:#ffb4a6}}
+.warn{background:#fff6dd;color:#5c4400;border-radius:10px;padding:12px;margin-top:12px;font-size:.9rem}
+@media(prefers-color-scheme:dark){.warn{background:#33290a;color:#ffe08a}}
+.big{font-size:1.6rem;font-weight:800;color:var(--g2)}
+label.f{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}
+label.f input[type=checkbox]{width:20px;height:20px;flex:none}
+input[type=number]{width:110px;padding:8px;border:2px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font-size:1rem}
+.hint{color:var(--mu);font-size:.88rem}
+#prev{max-width:100%;max-height:320px;display:block;margin:12px auto;border:1px solid var(--bd);border-radius:8px;cursor:zoom-in;background:#fff}
+#prev.grande{max-height:none;cursor:zoom-out}
+.ft{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid var(--bd)}
+.fv{margin:0;color:var(--mu);font-size:.82rem}
+.hb{background:transparent;border:1.5px solid var(--g2);color:var(--g1);border-radius:999px;padding:0 20px;height:44px;font:700 .9rem system-ui,sans-serif;display:flex;gap:6px;align-items:center;cursor:pointer}
+.hb:hover,.hb[aria-expanded=true]{background:rgba(0,164,67,.12)}
+@media(prefers-color-scheme:dark){.hb{color:#7be3a3}}
+.au{margin-top:6px;text-align:center;border-radius:24px;position:relative;width:min(380px,100%)}
+.au .ic{width:84px;height:84px;margin:0 auto 12px}
+.au .an{font-size:clamp(1.6rem,7vw,2.1rem);font-weight:800;letter-spacing:.01em}
+.au .as{color:var(--mu);font-weight:600;margin:6px 0 14px}
+.au hr{border:0;border-top:1px solid var(--bd);margin:14px 0}
+.au .af{font-weight:800;font-size:1.1rem;text-align:left;margin-bottom:14px}
+.au .bd{display:inline-block;background:#d6f0de;color:#0a7a35;font-weight:700;border-radius:999px;padding:6px 18px}
+.au .at{color:var(--mu);margin-top:12px}
+.au .ab{text-align:left;line-height:1.55;margin:0 0 10px;font-size:.95rem}
+.au .vr{color:var(--mu);font-size:.8rem;margin-top:4px}
+.x{position:absolute;top:8px;right:12px;background:none;border:0;color:var(--mu);font-size:1.6rem;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+</style>
+</head>
+<body>
+<header><div class="ht"><svg class="lg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 5h13l7 7v23H11z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 5v7h7" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 20.5l5 4 5-4M15 31.5l5-4 5 4" stroke="#00a443" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="hn">Enxuga PDF</div><div class="hs">Compressor de PDF digitalizado</div></div></div></header>
+<div class="priv">PRIVACIDADE: O PDF É PROCESSADO SÓ NESTE APARELHO, SEM ENVIO E SEM ARMAZENAMENTO. FUNCIONA OFFLINE. O ARQUIVO BAIXADO FICA NA SUA PASTA DE DOWNLOADS — APAGUE-O SE NÃO QUISER RASTRO NO APARELHO.</div>
+<main>
+<h1>Seu PDF dentro do limite do sistema corporativo</h1>
+<p class="sub">Primeiro ele tenta reduzir sem perder o texto. Se não couber, reduz como imagem, página a página, mirando o tamanho pedido.</p>
+
+<section id="s1" class="card">
+<div id="drop" tabindex="0" role="button" aria-label="Selecionar arquivo PDF">
+<p style="margin:0 0 16px;color:var(--mu)">Arraste e solte o PDF aqui</p>
+<button class="btn" type="button" id="pick">SELECIONAR ARQUIVO PDF</button></div>
+<input type="file" id="file" accept="application/pdf,.pdf" class="hide">
+<div id="err1" class="err hide" role="alert"></div>
+</section>
+
+<section id="s2" class="card hide">
+<div class="row"><b id="fn" style="word-break:break-all"></b><button class="btn alt" id="rm" style="padding:8px 14px">Remover</button></div>
+<div class="row" style="color:var(--mu);font-size:.9rem"><span id="fs"></span><span id="fp"></span></div>
+<div id="sigw" class="warn hide">Este PDF tem assinatura digital criptográfica. Qualquer compressão <b>invalida</b> essa assinatura (a imagem da assinatura continua visível). Assinatura feita à mão e digitalizada não é afetada.
+<label class="f"><input type="checkbox" id="sigok"> Entendo e quero comprimir mesmo assim</label></div>
+<label class="f">Tamanho máximo do arquivo final: <input type="number" id="tg" value="980" min="50" max="50000"> KB</label>
+<p class="hint">O limite do sistema corporativo é 1 MB. O padrão de 980 KB deixa uma margem de segurança para o sistema não recusar por diferença de contagem.</p>
+<label class="f"><input type="checkbox" id="col"> Manter cores (assinatura azul, carimbos). Desmarcado = tons de cinza, bem menor. Só vale se precisar virar imagem.</label>
+<div class="warn">Se não couber sem perda, o texto vira imagem (não será mais selecionável nem pesquisável). Em documentos digitalizados isso não muda nada. Guarde o original.</div>
+<button class="btn" id="go" style="width:100%;margin-top:14px">COMPRIMIR PDF</button>
+<div id="err2" class="err hide" role="alert"></div>
+</section>
+
+<section id="s3" class="card hide" style="text-align:center" aria-live="polite">
+<b id="ptitle">Comprimindo seu documento...</b>
+<div class="bar"><i id="bi"></i></div>
+<div id="pt" style="color:var(--mu);font-size:.9rem"></div>
+<button class="btn alt" id="cancel" style="margin-top:14px">Cancelar</button>
+</section>
+
+<section id="s4" class="card hide" aria-live="polite">
+<h2 id="rt" style="margin-top:0;color:var(--g1)"></h2>
+<div class="big" id="rp"></div>
+<div id="rd"></div>
+<img id="prev" class="hide" alt="Prévia da primeira página do PDF final. Toque para ampliar e conferir a legibilidade.">
+<p id="prevhint" class="hint hide" style="text-align:center">Prévia da primeira página — toque na imagem para ampliar e conferir se o texto pequeno está legível.</p>
+<div id="rm2" class="warn hide"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn" id="dl">BAIXAR PDF</button>
+<button class="btn alt" id="again">Comprimir outro PDF</button></div>
+</section>
+<footer class="ft"><p class="fv">Enxuga PDF · Versão 4.0</p><button id="sobre" class="hb" type="button" aria-label="Sobre o autor" title="Sobre o autor" aria-expanded="false" aria-controls="autor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg><span>Sobre</span></button>
+<section id="autor" class="card au hide" role="dialog" aria-label="Sobre o autor"><button id="fechar" class="x" type="button" aria-label="Fechar">×</button>
+<svg class="ic" viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" rx="20" fill="#003F2A"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M33 34L25 42L33 50"/><path d="M46 32L38 52"/><path d="M51 34L59 42L51 50"/></g></svg>
+<div class="an">BRUNO CHAVANTE</div>
+<div class="as">SOFTWARE DEVELOPMENT</div>
+<hr>
+<div class="af">Bruno Eugênio Teixeira dos Santos Chavante</div>
+<span class="bd">Independent Software Developer</span>
+<div class="at">Software • Technology • Innovation</div>
+<hr>
+<p class="ab">Este aplicativo foi criado para ajudar os colaboradores a enviar documentos digitalizados ao sistema corporativo, que aceita arquivos de até 1 MB. Ele reduz o tamanho do PDF buscando manter o texto legível, para que o envio seja rápido e sem retrabalho.</p>
+<p class="ab">Tudo acontece no próprio aparelho, sem envio e sem armazenamento, e funciona offline: as bibliotecas estão dentro deste arquivo.</p>
+<div class="vr">Versão 4.0 · Atualizado em dezembro de 2026</div>
+</section>
+</footer>
+</main>
+<script>
+"use strict";
+/* Bibliotecas embutidas em gzip+base64 pelo build (fonte/build.mjs). Nada é buscado na rede. */
+const PAYLOADS=/*__PAYLOADS__*/null;
+const $=id=>document.getElementById(id);
+const fmt=n=>n>=1048576?(n/1048576).toFixed(2)+" MB":(n/1024).toFixed(1)+" KB";
+const show=id=>["s1","s2","s3","s4"].forEach(s=>$(s).classList.toggle("hide",s!==id));
+const err=(el,m)=>{el.textContent=m;el.classList.remove("hide")};
+const tick=()=>new Promise(r=>setTimeout(r,0));
+let file=null,fileBytes=null,pagesCount=0,cancelled=false,outBlob=null,outName="",prevUrl=null;
+let pdfjs=null,pdfLib=null,qpdfFactory=null;
+
+/* Trava de rede: qualquer tentativa de buscar algo fora do aparelho é recusada aqui,
+   além da CSP connect-src 'none'. Blob/data locais continuam permitidos. */
+const nativeFetch=window.fetch?window.fetch.bind(window):null;
+window.fetch=function(u,o){
+  const s=String(u&&u.url?u.url:u);
+  if(s.startsWith("blob:")||s.startsWith("data:"))return nativeFetch(u,o);
+  return Promise.reject(new Error("Rede bloqueada pelo Enxuga PDF: "+s));
+};
+
+function b64bytes(b64){
+  const bin=atob(b64),u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  return u;
+}
+async function gunzip(b64){
+  if(typeof DecompressionStream==="undefined")
+    throw new Error("Este navegador é antigo demais para abrir as bibliotecas embutidas. Use um Chrome, Edge ou Firefox atual.");
+  const stream=new Blob([b64bytes(b64)]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+const dec=new TextDecoder();
+async function loadScriptPayload(name){
+  const code=dec.decode(await gunzip(PAYLOADS[name]));
+  const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+  try{await new Promise((res,rej)=>{const s=document.createElement("script");s.src=url;s.onload=res;s.onerror=rej;document.head.appendChild(s);s.remove()});}
+  finally{URL.revokeObjectURL(url)}
+}
+/* Shim injetado no worker do PDF.js: fontes padrão e decodificadores de imagem
+   são servidos dos recursos embutidos, nunca da rede. */
+function workerShim(resources){
+  return "const __RES="+JSON.stringify(resources)+";const __cache={};"
+  +"const __nf=self.fetch?self.fetch.bind(self):null;"
+  +"self.fetch=async function(u,o){const s=String(u&&u.url?u.url:u);const name=s.split('/').pop();"
+  +"if(__RES[name]){if(!__cache[name]){const bin=atob(__RES[name]);const b=new Uint8Array(bin.length);"
+  +"for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);"
+  +"const st=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));"
+  +"__cache[name]=await new Response(st).arrayBuffer();}"
+  +"return new Response(__cache[name].slice(0),{status:200});}"
+  +"if(s.startsWith('blob:')||s.startsWith('data:'))return __nf(u,o);"
+  +"return new Response('',{status:404});};\n";
+}
+async function ensurePdfjs(){
+  if(pdfjs)return pdfjs;
+  const workerCode=workerShim(PAYLOADS.resources)+dec.decode(await gunzip(PAYLOADS.worker));
+  const workerUrl=URL.createObjectURL(new Blob([workerCode],{type:"text/javascript"}));
+  const mainUrl=URL.createObjectURL(new Blob([await gunzip(PAYLOADS.pdfjs)],{type:"text/javascript"}));
+  try{
+    pdfjs=await import(mainUrl);
+    pdfjs.GlobalWorkerOptions.workerSrc=workerUrl;
+  }finally{URL.revokeObjectURL(mainUrl)}
+  return pdfjs;
+}
+async function ensurePdfLib(){
+  if(pdfLib)return pdfLib;
+  await loadScriptPayload("pdflib");
+  pdfLib=window.PDFLib;
+  if(!pdfLib)throw new Error("Falha ao carregar a biblioteca de montagem do PDF.");
+  return pdfLib;
+}
+async function ensureQpdf(){
+  if(qpdfFactory)return qpdfFactory;
+  await loadScriptPayload("qpdfjs");
+  qpdfFactory=window.Module;
+  delete window.Module;
+  if(typeof qpdfFactory!=="function")throw new Error("Falha ao carregar o otimizador sem perda.");
+  return qpdfFactory;
+}
+function openPdf(bytes){
+  return pdfjs.getDocument({
+    data:bytes.slice(),
+    enableScripting:false,
+    useWorkerFetch:true,
+    cMapUrl:"enxuga/cmaps/",
+    cMapPacked:true,
+    standardFontDataUrl:"enxuga/standard_fonts/",
+    wasmUrl:"enxuga/wasm/",
+    isOffscreenCanvasSupported:false
+  });
+}
+function has(u,s){
+  const b=[...s].map(c=>c.charCodeAt(0)),n=b.length;
+  for(let i=0,e=u.length-n;i<=e;i++){
+    if(u[i]===b[0]){let k=1;while(k<n&&u[i+k]===b[k])k++;if(k===n)return true}
+  }
+  return false;
+}
+function reset(){
+  file=null;fileBytes=null;outBlob=null;$("file").value="";
+  if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl=null}
+  ["err1","err2","sigw"].forEach(i=>$(i).classList.add("hide"));
+  show("s1");
+}
+async function load(f){
+  const e=$("err1");e.classList.add("hide");
+  try{
+    const u=new Uint8Array(await f.arrayBuffer());
+    if(!has(u.subarray(0,1024),"%PDF-"))return err(e,"Arquivo inválido: o conteúdo não é um PDF.");
+    await ensurePdfjs();
+    let task;
+    try{
+      task=openPdf(u);
+      const d=await task.promise;
+      pagesCount=d.numPages;
+      await task.destroy();
+    }catch(x){
+      return err(e,x&&x.name==="PasswordException"
+        ?"Este PDF é protegido por senha. Remova a proteção e tente novamente."
+        :"PDF corrompido ou incompatível.");
+    }
+    file=f;fileBytes=u;
+    $("fn").textContent=f.name;
+    $("fs").textContent="Tamanho: "+fmt(f.size);
+    $("fp").textContent="Páginas: "+pagesCount;
+    const signed=has(u,"/ByteRange");
+    $("sigw").classList.toggle("hide",!signed);
+    $("sigok").checked=false;
+    $("go").disabled=signed;
+    show("s2");
+  }catch(x){
+    err(e,x&&x.message?x.message:"Falha ao ler o arquivo (memória insuficiente?).");
+  }
+}
+/* Rota sem perda: qpdf reescreve a estrutura (streams recomprimidos, object streams,
+   recursos não usados removidos) sem tocar em texto, vetor ou imagem. */
+async function losslessRoute(bytes){
+  const factory=await ensureQpdf();
+  const wasmBinary=await gunzip(PAYLOADS.qpdfwasm);
+  const qpdf=await factory({wasmBinary,noInitialRun:true,print:()=>{},printErr:()=>{}});
+  try{
+    qpdf.FS.writeFile("/entrada.pdf",bytes);
+    const rc=qpdf.callMain(["/entrada.pdf","--compress-streams=y","--recompress-flate",
+      "--object-streams=generate","--remove-unreferenced-resources=yes","--","/saida.pdf"]);
+    if(rc!==0)return null;
+    return qpdf.FS.readFile("/saida.pdf");
+  }catch(_){return null}
+  finally{
+    try{qpdf.FS.unlink("/entrada.pdf")}catch(_){}
+    try{qpdf.FS.unlink("/saida.pdf")}catch(_){}
+  }
+}
+/* Limpeza do digitalizado: acha o branco do papel e o preto da tinta e achata o fundo
+   em branco puro (ruído do papel é o que mais pesa no JPEG). */
+function clean(x,w,h,color){
+  const im=x.getImageData(0,0,w,h),d=im.data,n=w*h,H=new Uint32Array(256);
+  for(let i=0,j=0;i<n;i++,j+=4)H[(d[j]*77+d[j+1]*150+d[j+2]*29)>>8]++;
+  let pk=255,mx=0;
+  for(let v=128;v<256;v++)if(H[v]>mx){mx=H[v];pk=v}
+  let bl=0,c=0;
+  for(;bl<255;bl++){c+=H[bl];if(c>n*.002)break}
+  bl=Math.min(bl,120);
+  const wh=Math.max(pk-12,bl+40),L=new Uint8Array(256);
+  for(let v=0;v<256;v++){
+    const t=Math.min(1,Math.max(0,(v-bl)/(wh-bl)));
+    L[v]=Math.round(255*Math.pow(t,1.2));
+  }
+  for(let j=0;j<n*4;j+=4){
+    if(color){d[j]=L[d[j]];d[j+1]=L[d[j+1]];d[j+2]=L[d[j+2]]}
+    else{const g=L[(d[j]*77+d[j+1]*150+d[j+2]*29)>>8];d[j]=d[j+1]=d[j+2]=g}
+  }
+  x.putImageData(im,0,0);
+}
+const BASE_DPI=200,MAX_PIXELS=4200000;
+async function renderPage(pdf,n,color){
+  const pg=await pdf.getPage(n),v1=pg.getViewport({scale:1});
+  let sc=BASE_DPI/72;
+  const px=v1.width*sc*v1.height*sc;
+  if(px>MAX_PIXELS)sc*=Math.sqrt(MAX_PIXELS/px);
+  const vp=pg.getViewport({scale:sc});
+  const c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(vp.width));
+  c.height=Math.max(1,Math.round(vp.height));
+  const x=c.getContext("2d",{willReadFrequently:true});
+  x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+  const task=pg.render({canvasContext:x,viewport:vp});
+  try{await task.promise}catch(e){if(cancelled)throw new Error("cancel");throw e}
+  pg.cleanup();
+  clean(x,c.width,c.height,color);
+  return {canvas:c,w:v1.width,h:v1.height,dpi:sc*72};
+}
+const jpg=(c,q)=>new Promise(r=>c.toBlob(async b=>r(b?new Uint8Array(await b.arrayBuffer()):null),"image/jpeg",q));
+async function encodeAt(page,dpi,q){
+  const k=Math.min(1,dpi/page.dpi);
+  if(k>=0.999)return jpg(page.canvas,q);
+  const t=document.createElement("canvas");
+  t.width=Math.max(1,Math.round(page.canvas.width*k));
+  t.height=Math.max(1,Math.round(page.canvas.height*k));
+  const tx=t.getContext("2d");
+  tx.imageSmoothingEnabled=true;tx.imageSmoothingQuality="high";
+  tx.drawImage(page.canvas,0,0,t.width,t.height);
+  const b=await jpg(t,q);
+  t.width=t.height=0;
+  return b;
+}
+/* t em [0,1]: 0 = mais agressivo (60 DPI, JPEG 28%), 1 = melhor (200 DPI, JPEG 82%). */
+const tToDpi=t=>60+140*t;
+const tToQ=t=>0.28+0.54*t;
+async function encodeToBudget(page,budget){
+  let lo=0,hi=1,best=null,bestT=0;
+  const first=await encodeAt(page,tToDpi(0),tToQ(0));
+  if(!first)throw new Error("jpeg");
+  if(first.length>budget)return {bytes:first,t:0,dpi:tToDpi(0),q:tToQ(0),over:true};
+  best=first;
+  for(let i=0;i<6;i++){
+    if(cancelled)throw new Error("cancel");
+    const t=(lo+hi)/2;
+    const b=await encodeAt(page,tToDpi(t),tToQ(t));
+    if(!b)throw new Error("jpeg");
+    if(b.length<=budget){best=b;bestT=t;lo=t}else hi=t;
+    if(hi-lo<0.015)break;
+  }
+  return {bytes:best,t:bestT,dpi:Math.round(tToDpi(bestT)),q:tToQ(bestT),over:false};
+}
+async function imageRoute(bytes,target,color,progress){
+  const task=openPdf(bytes);
+  const pdf=await task.promise,N=pdf.numPages;
+  try{
+    /* Passagem 1: mede a complexidade de cada página com uma sonda igual para todas. */
+    const probes=[];
+    for(let n=1;n<=N;n++){
+      if(cancelled)throw new Error("cancel");
+      progress("Medindo a página "+n+" de "+N,((n-1)/N)*40);
+      await tick();
+      const page=await renderPage(pdf,n,color);
+      const probe=await encodeAt(page,120,0.55);
+      page.canvas.width=page.canvas.height=0;
+      if(!probe)throw new Error("jpeg");
+      probes.push(probe.length);
+    }
+    /* Orçamento por página: página complexa recebe mais bytes que página simples. */
+    const overhead=N*700+4000;
+    const avail=Math.max(N*6000,target-overhead);
+    const weights=probes.map(p=>Math.pow(p,1.15));
+    const wsum=weights.reduce((a,b)=>a+b,0)||1;
+    const budgets=weights.map(w=>Math.max(5000,avail*w/wsum));
+    /* Passagem 2: renderiza de novo e codifica mirando o orçamento de cada página. */
+    const pages=[];
+    for(let n=1;n<=N;n++){
+      if(cancelled)throw new Error("cancel");
+      progress("Comprimindo a página "+n+" de "+N,40+((n-1)/N)*55);
+      await tick();
+      const page=await renderPage(pdf,n,color);
+      const enc=await encodeToBudget(page,budgets[n-1]);
+      page.canvas.width=page.canvas.height=0;
+      pages.push({w:page.w,h:page.h,bytes:enc.bytes,dpi:enc.dpi,q:enc.q});
+    }
+    progress("Montando o PDF final...",97);
+    await tick();
+    const {PDFDocument}=await ensurePdfLib();
+    async function assemble(list){
+      const d=await PDFDocument.create();
+      for(const p of list){
+        const im=await d.embedJpg(p.bytes);
+        const pg=d.addPage([p.w,p.h]);
+        pg.drawImage(im,{x:0,y:0,width:p.w,height:p.h});
+      }
+      d.setTitle("");d.setAuthor("");d.setSubject("");d.setKeywords([]);
+      d.setProducer("");d.setCreator("");
+      const epoch=new Date(0);
+      d.setCreationDate(epoch);d.setModificationDate(epoch);
+      return d.save({useObjectStreams:true});
+    }
+    let out=await assemble(pages);
+    /* Verificação do tamanho real: se passou, rebaixa as páginas maiores e remonta. */
+    let guard=0;
+    while(out.length>target&&guard<3){
+      guard++;
+      const order=pages.map((p,i)=>[p.bytes.length,i]).sort((a,b)=>b[0]-a[0]);
+      let changed=false;
+      for(const [,i] of order.slice(0,Math.max(1,Math.ceil(N/2)))){
+        if(cancelled)throw new Error("cancel");
+        const p=pages[i];
+        const bmp=await createImageBitmap(new Blob([p.bytes],{type:"image/jpeg"}));
+        const c=document.createElement("canvas");
+        c.width=bmp.width;c.height=bmp.height;
+        c.getContext("2d").drawImage(bmp,0,0);
+        bmp.close();
+        const fake={canvas:c,dpi:p.dpi};
+        const enc=await encodeToBudget(fake,p.bytes.length*0.82);
+        c.width=c.height=0;
+        if(enc.bytes.length<p.bytes.length){
+          pages[i]={...p,bytes:enc.bytes,dpi:enc.dpi,q:enc.q};
+          changed=true;
+        }
+      }
+      if(!changed)break;
+      out=await assemble(pages);
+    }
+    const avgDpi=Math.round(pages.reduce((s,p)=>s+p.dpi,0)/N);
+    const avgQ=Math.round(pages.reduce((s,p)=>s+p.q,0)/N*100);
+    return {bytes:out,pages:N,avgDpi,avgQ,firstJpeg:pages[0].bytes};
+  }finally{
+    try{await task.destroy()}catch(_){}
+  }
+}
+async function previewFromPdf(bytes){
+  try{
+    const task=openPdf(bytes);
+    const pdf=await task.promise;
+    const page=await renderPage(pdf,1,true);
+    const b=await encodeAt(page,110,0.7);
+    page.canvas.width=page.canvas.height=0;
+    await task.destroy();
+    return b;
+  }catch(_){return null}
+}
+function outFileName(){
+  const base=file.name.replace(/\.pdf$/i,"").replace(/[\\/:*?"<>|]/g,"-").trim()||"documento";
+  return base+"-enxugado.pdf";
+}
+function save(){
+  if(!outBlob)return;
+  const u=URL.createObjectURL(outBlob),a=document.createElement("a");
+  a.href=u;a.download=outName;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+function finish(result,target){
+  const o=file.size,n=result.bytes.length,hit=n<=target;
+  outBlob=new Blob([result.bytes],{type:"application/pdf"});
+  outName=result.unchanged?file.name:outFileName();
+  $("rt").textContent=result.unchanged
+    ?"O arquivo já está dentro do limite"
+    :hit?"SEU PDF FOI COMPRIMIDO COM SUCESSO!"
+    :"Não foi possível chegar ao limite pedido";
+  $("rp").textContent=(!result.unchanged&&n<o)?"-"+((o-n)/o*100).toFixed(1)+"%":"";
+  const route=result.unchanged?"Nenhuma — arquivo original, sem alteração"
+    :result.route==="sem-perda"?"Sem perda — texto e vetor preservados"
+    :"Imagem — texto virou imagem";
+  let rows=`<div class="row"><span>Tamanho original</span><b>${fmt(o)}</b></div>`
+    +`<div class="row"><span>Tamanho final</span><b>${fmt(n)}</b></div>`
+    +`<div class="row"><span>Limite pedido</span><b>${fmt(target)}</b></div>`
+    +`<div class="row"><span>Páginas</span><b>${result.pages}</b></div>`
+    +`<div class="row"><span>Rota usada</span><b>${route}</b></div>`;
+  if(result.route==="imagem")
+    rows+=`<div class="row"><span>Resolução média</span><b>${result.avgDpi} DPI · JPEG ${result.avgQ}%</b></div>`;
+  $("rd").innerHTML=rows;
+  const m=$("rm2");
+  if(!hit){
+    const parts=Math.max(2,Math.ceil(n/target));
+    m.textContent="Mesmo no nível mais agressivo o arquivo ficou em "+fmt(n)+", acima do limite. "
+      +"Divida o documento em "+parts+" partes (ou mais) e comprima cada uma, ou digitalize novamente em preto e branco/escala de cinza. "
+      +"O download abaixo é a menor versão conseguida, mas ela ainda não cabe no limite.";
+    m.classList.remove("hide");
+  }else if(result.route==="imagem"&&(result.avgDpi<100||result.avgQ<45)){
+    m.textContent="Foi preciso reduzir bastante a resolução para caber no limite. Confira a prévia abaixo: se o texto pequeno não estiver legível, divida o documento em partes.";
+    m.classList.remove("hide");
+  }else m.classList.add("hide");
+  const prev=$("prev"),hint=$("prevhint");
+  if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl=null}
+  if(result.preview){
+    prevUrl=URL.createObjectURL(new Blob([result.preview],{type:"image/jpeg"}));
+    prev.src=prevUrl;prev.classList.remove("hide","grande");hint.classList.remove("hide");
+  }else{prev.classList.add("hide");hint.classList.add("hide")}
+  $("dl").textContent=result.unchanged?"BAIXAR ORIGINAL":"BAIXAR PDF";
+  show("s4");
+  if(!result.unchanged)save();
+}
+async function run(){
+  const target=Math.max(50,+$("tg").value||980)*1000;
+  const color=$("col").checked;
+  cancelled=false;
+  show("s3");
+  $("bi").style.width="0";
+  const progress=(msg,pct)=>{$("pt").textContent=msg;$("bi").style.width=Math.min(100,pct)+"%"};
+  try{
+    if(file.size<=target){
+      progress("Conferindo o arquivo...",50);await tick();
+      const preview=await previewFromPdf(fileBytes);
+      finish({bytes:fileBytes,pages:pagesCount,unchanged:true,preview},target);
+      return;
+    }
+    progress("Tentando reduzir sem perder o texto...",8);await tick();
+    let lossless=null;
+    try{lossless=await losslessRoute(fileBytes)}catch(_){lossless=null}
+    if(cancelled)throw new Error("cancel");
+    if(lossless&&lossless.length<=target&&lossless.length<file.size){
+      const preview=await previewFromPdf(lossless);
+      finish({bytes:lossless,pages:pagesCount,route:"sem-perda",preview},target);
+      return;
+    }
+    const img=await imageRoute(fileBytes,target,color,progress);
+    if(img.bytes.length>target&&lossless&&lossless.length<img.bytes.length){
+      const preview=await previewFromPdf(lossless);
+      finish({bytes:lossless,pages:pagesCount,route:"sem-perda",preview},target);
+      return;
+    }
+    finish({bytes:img.bytes,pages:img.pages,route:"imagem",avgDpi:img.avgDpi,avgQ:img.avgQ,preview:img.firstJpeg},target);
+  }catch(x){
+    show("s2");
+    err($("err2"),x&&x.message==="cancel"
+      ?"Compressão cancelada. O original não foi alterado."
+      :x instanceof RangeError||/memory/i.test(x&&x.message||"")
+      ?"Memória insuficiente para processar este arquivo. Tente dividir o documento em partes menores."
+      :"Falha no processamento. O arquivo original continua intacto.");
+  }
+}
+const drop=$("drop"),inp=$("file");
+$("pick").onclick=e=>{e.stopPropagation();inp.click()};
+drop.onclick=()=>inp.click();
+drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inp.click()}};
+inp.onchange=()=>inp.files[0]&&load(inp.files[0]);
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)load(f)});
+$("prev").onclick=()=>$("prev").classList.toggle("grande");
+$("dl").onclick=save;
+$("sigok").onchange=()=>{$("go").disabled=!$("sigok").checked};
+$("rm").onclick=reset;$("again").onclick=reset;$("go").onclick=run;
+$("cancel").onclick=()=>{cancelled=true;$("pt").textContent="Cancelando..."};
+</script>
+<script>
+(()=>{const a=document.getElementById("autor"),t=a?a.textContent:"";
+if(!(a&&a.querySelector("svg")&&t.includes("BRUNO CHAVANTE")&&t.includes("Bruno Eugênio Teixeira dos Santos Chavante")&&t.includes("Independent Software Developer"))){document.body.innerHTML='<p style="padding:24px;font-family:sans-serif">Aplicativo bloqueado: o arquivo foi modificado. Solicite a versão original ao autor.</p>';throw 0}
+const b=document.getElementById("sobre"),set=o=>{a.classList.toggle("hide",!o);b.setAttribute("aria-expanded",String(o));if(o)a.scrollIntoView({block:"nearest"})};
+b.onclick=e=>{e.stopPropagation();set(a.classList.contains("hide"))};
+document.getElementById("fechar").onclick=()=>set(false);
+document.addEventListener("click",e=>{if(!a.contains(e.target))set(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.key==="F12"||((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||(e.shiftKey&&"ijc".includes(k)))))e.preventDefault()});
+})();
+</script>
+<!--__LICENSES__-->
+</body>
+</html>

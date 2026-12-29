@@ -1,0 +1,1 @@
+{"dependencies":{"@napi-rs/canvas":"^0.1.65","@neslinesli93/qpdf-wasm":"0.3.1","pdf-lib":"1.17.1","pdfjs-dist":"6.5.438"},"description":"Testes do Enxuga PDF v4 com PDFs sintéticos fictícios. Rode: npm install && node gerar-sinteticos.mjs sinteticos && node testar.mjs sinteticos","name":"enxuga-pdf-testes","private":true,"type":"module"}
