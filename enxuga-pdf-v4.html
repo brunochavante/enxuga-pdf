@@ -12,7 +12,7 @@
 <title>ENXUGA PDF</title>
 <style>
 :root{--g1:#003F2A;--g2:#00A443;--bg:#F4F6F5;--tx:#12201a;--mu:#5b6b63;--bd:#d5dcd8;--card:#fff}
-html:not([data-theme=light]){--bg:#0d1612;--tx:#e8f0ec;--mu:#9fb0a8;--bd:#2a3a32;--card:#14211b}}
+html:not([data-theme=light]){--bg:#0d1612;--tx:#e8f0ec;--mu:#9fb0a8;--bd:#2a3a32;--card:#14211b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
 header{background:var(--g1);color:#fff;padding:16px}
@@ -23,7 +23,7 @@ header{background:var(--g1);color:#fff;padding:16px}
 .priv{background:var(--g2);color:#fff;text-align:center;font-size:.78rem;font-weight:700;padding:8px 12px}
 main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
 h1{font-size:clamp(1.4rem,5vw,2rem);margin:0 0 6px;text-align:center;color:var(--g1)}
-html:not([data-theme=light]) h1,#rt{color:#7be3a3}}
+html:not([data-theme=light]) h1,#rt{color:#7be3a3}
 .sub{text-align:center;color:var(--mu);margin:0 0 22px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
 #drop{border:2px dashed var(--g2);text-align:center;padding:22px 16px;cursor:pointer}
@@ -32,7 +32,7 @@ html:not([data-theme=light]) h1,#rt{color:#7be3a3}}
 .btn{background:var(--g2);color:#fff;border:0;border-radius:10px;padding:14px 24px;font-weight:800;font-size:1rem;cursor:pointer;min-height:48px}
 .btn:hover{background:#008a38}.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.alt{background:transparent;color:var(--g1);border:2px solid var(--g1)}
-html:not([data-theme=light]) .btn.alt{color:#7be3a3;border-color:#7be3a3}}
+html:not([data-theme=light]) .btn.alt{color:#7be3a3;border-color:#7be3a3}
 .hide{display:none!important}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0}
 /* Bichinho que come o PDF e vira a barra de progresso (video de Bruno, 01/01/2027), na paleta verde do aplicativo */
 .orbwrap{position:relative;width:92px;margin:2px auto 12px;contain:layout paint}
@@ -67,9 +67,9 @@ html:not([data-theme=light]) .btn.alt{color:#7be3a3;border-color:#7be3a3}}
 .orb.done svg{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 @media (prefers-reduced-motion:reduce){.orb,.orb .eye,.comendo .orb,.comendo .pdfchip,.orb.done{animation:none}}
 .err{background:#fdecea;color:#7a1c14;border-radius:10px;padding:12px;margin-top:14px}
-html:not([data-theme=light]) .err{background:#3a1712;color:#ffb4a6}}
+html:not([data-theme=light]) .err{background:#3a1712;color:#ffb4a6}
 .warn{background:#fff6dd;color:#5c4400;border-radius:10px;padding:12px;margin-top:12px;font-size:.9rem}
-html:not([data-theme=light]) .warn{background:#33290a;color:#ffe08a}}
+html:not([data-theme=light]) .warn{background:#33290a;color:#ffe08a}
 .big{font-size:1.6rem;font-weight:800;color:var(--g2)}
 label.f{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}
 label.f input[type=checkbox]{width:20px;height:20px;flex:none}
@@ -81,7 +81,7 @@ input[type=number]{width:110px;padding:8px;border:2px solid var(--bd);border-rad
 .fv{margin:0;color:var(--mu);font-size:.82rem}
 .hb{background:transparent;border:1.5px solid var(--g2);color:var(--g1);border-radius:999px;padding:0 20px;height:44px;font:700 .9rem system-ui,sans-serif;display:flex;gap:6px;align-items:center;cursor:pointer}
 .hb:hover,.hb[aria-expanded=true]{background:rgba(0,164,67,.12)}
-html:not([data-theme=light]) .hb{color:#7be3a3}}
+html:not([data-theme=light]) .hb{color:#7be3a3}
 .au{margin-top:6px;text-align:center;border-radius:24px;position:relative;width:min(380px,100%)}
 .au .ic{width:84px;height:84px;margin:0 auto 12px}
 .au .an{font-size:clamp(1.6rem,7vw,2.1rem);font-weight:800;letter-spacing:.01em}
@@ -238,8 +238,10 @@ function workerShim(resources){
 async function ensurePdfjs(){
   if(pdfjs)return pdfjs;
   const workerCode=workerShim(PAYLOADS.resources)+dec.decode(await gunzip(PAYLOADS.worker));
+  await tick();
   const workerUrl=URL.createObjectURL(new Blob([workerCode],{type:"text/javascript"}));
   const mainUrl=URL.createObjectURL(new Blob([await gunzip(PAYLOADS.pdfjs)],{type:"text/javascript"}));
+  await tick();
   try{
     pdfjs=await import(mainUrl);
     pdfjs.GlobalWorkerOptions.workerSrc=workerUrl;
@@ -334,8 +336,11 @@ async function load(f){
    recursos não usados removidos) sem tocar em texto, vetor ou imagem. */
 async function losslessRoute(bytes){
   const factory=await ensureQpdf();
+  await tick();
   const wasmBinary=await gunzip(PAYLOADS.qpdfwasm);
+  await tick();
   const qpdf=await factory({wasmBinary,noInitialRun:true,print:()=>{},printErr:()=>{}});
+  await tick();
   try{
     qpdf.FS.writeFile("/entrada.pdf",bytes);
     const rc=qpdf.callMain(["/entrada.pdf","--compress-streams=y","--recompress-flate",
@@ -412,6 +417,7 @@ async function encodeToBudget(page,budget){
   best=first;
   for(let i=0;i<6;i++){
     if(cancelled)throw new Error("cancel");
+    await tick();
     const t=(lo+hi)/2;
     const b=await encodeAt(page,tToDpi(t),tToQ(t));
     if(!b)throw new Error("jpeg");
