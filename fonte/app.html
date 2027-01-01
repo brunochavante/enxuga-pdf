@@ -26,7 +26,7 @@ h1{font-size:clamp(1.4rem,5vw,2rem);margin:0 0 6px;text-align:center;color:var(-
 html:not([data-theme=light]) h1,#rt{color:#7be3a3}}
 .sub{text-align:center;color:var(--mu);margin:0 0 22px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
-#drop{border:2px dashed var(--g2);text-align:center;padding:40px 16px;cursor:pointer}
+#drop{border:2px dashed var(--g2);text-align:center;padding:22px 16px;cursor:pointer}
 #drop.over{background:rgba(0,164,67,.1)}
 #drop:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
 .btn{background:var(--g2);color:#fff;border:0;border-radius:10px;padding:14px 24px;font-weight:800;font-size:1rem;cursor:pointer;min-height:48px}
@@ -35,27 +35,25 @@ html:not([data-theme=light]) h1,#rt{color:#7be3a3}}
 html:not([data-theme=light]) .btn.alt{color:#7be3a3;border-color:#7be3a3}}
 .hide{display:none!important}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0}
 /* Bichinho que come o PDF e vira a barra de progresso (video de Bruno, 01/01/2027), na paleta verde do aplicativo */
-.orbwrap{position:relative;width:112px;margin:6px auto 14px}
-.orb{width:112px;height:112px;border-radius:50%;position:relative;margin:0 auto;background:radial-gradient(circle at 32% 28%,#d9ffe6,#7be3a3 30%,#00A443 64%,#006b34);box-shadow:0 18px 36px rgba(0,164,67,.38),inset 0 6px 14px rgba(255,255,255,.55),inset 0 -14px 24px rgba(0,63,42,.45);animation:respira 2.6s ease-in-out infinite;transition:transform .35s ease}
-@keyframes respira{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.045) translateY(-3px)}}
-.orb .eye{position:absolute;top:38px;width:9px;height:23px;border-radius:999px;background:#fff;animation:pisca 4.2s infinite;transform-origin:center}
-.orb .e1{left:38px}.orb .e2{right:38px}
-@keyframes pisca{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
-.orb .mouth{position:absolute;left:50%;bottom:26px;width:34px;height:20px;transform:translateX(-50%);border:5px solid transparent;border-bottom-color:#003F2A;border-radius:50%;transition:all .25s ease}
-#drop.over .orb{animation:none;transform:scale(1.13)}
-#drop.over .orb .mouth,.comendo .orb .mouth{width:46px;height:46px;bottom:16px;border-color:transparent;background:radial-gradient(circle at 50% 38%,#0a5c36,#003F2A 70%);box-shadow:inset 0 6px 12px rgba(0,0,0,.55)}
-.pdfchip{position:absolute;left:-66px;top:30px;width:44px;height:56px;background:#fff;color:#c0392b;border:1px solid var(--bd);border-radius:6px;font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(0,0,0,.2);opacity:0;transform:translateX(-8px) rotate(-10deg);transition:all .3s ease;z-index:2}
+.orbwrap{position:relative;width:92px;margin:2px auto 12px;contain:layout paint}
+.orb{width:92px;height:92px;border-radius:50%;position:relative;margin:0 auto;background:radial-gradient(circle at 32% 28%,#d9ffe6,#7be3a3 30%,#00A443 64%,#006b34);box-shadow:0 8px 18px rgba(0,164,67,.35);transition:transform .3s ease;will-change:transform}
+.orb .eye{position:absolute;top:31px;width:8px;height:19px;border-radius:999px;background:#fff}
+.orb .e1{left:31px}.orb .e2{right:31px}
+.orb .mouth{position:absolute;left:50%;bottom:21px;width:30px;height:17px;transform:translateX(-50%);border:4px solid transparent;border-bottom-color:#003F2A;border-radius:50%;transition:width .25s ease,height .25s ease,bottom .25s ease}
+#drop.over .orb{transform:scale(1.12)}
+#drop.over .orb .mouth,.comendo .orb .mouth{width:38px;height:38px;bottom:13px;border-color:transparent;background:#003F2A}
+.pdfchip{position:absolute;left:-62px;top:20px;width:44px;height:56px;background:#fff;color:#c0392b;border:1px solid var(--bd);border-radius:6px;font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(0,0,0,.2);opacity:0;transform:translateX(-8px) rotate(-10deg);transition:opacity .3s ease,transform .3s ease;z-index:2}
 .pdfchip:before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 12px 12px 0;border-color:transparent var(--bg) transparent transparent}
 #drop.over .pdfchip{opacity:1;transform:translateX(20px) rotate(-6deg)}
 .comendo .pdfchip{animation:engole .8s ease-in forwards}
-@keyframes engole{0%{opacity:1;transform:translateX(20px) rotate(-6deg) scale(1)}70%{opacity:1}100%{opacity:0;transform:translateX(86px) rotate(16deg) scale(.18)}}
-.comendo .orb{animation:mastiga .45s ease-in-out infinite alternate}
+@keyframes engole{0%{opacity:1;transform:translateX(20px) rotate(-6deg) scale(1)}70%{opacity:1}100%{opacity:0;transform:translateX(72px) rotate(16deg) scale(.18)}}
+.comendo .orb{animation:mastiga .28s ease-in-out 3 alternate}
 @keyframes mastiga{from{transform:scale(1.1,.94)}to{transform:scale(1.04,1.08)}}
 .orbmsg{margin:0;font-size:1.15rem;font-weight:800;color:var(--tx)}
 .orbsub{margin:4px 0 18px;color:var(--mu);font-size:.9rem}
 .ptrack{height:26px;background:rgba(0,164,67,.15);border-radius:999px;position:relative;margin:26px 8px 10px}
-.pfill{height:100%;width:0;min-width:26px;border-radius:999px;background:linear-gradient(90deg,#003F2A,#00A443 55%,#7be3a3);position:relative;transition:width .35s ease;box-shadow:0 6px 18px rgba(0,164,67,.45)}
-.phead{position:absolute;right:-14px;top:50%;width:42px;height:42px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#d9ffe6,#7be3a3 30%,#00A443 64%,#006b34);box-shadow:0 10px 22px rgba(0,164,67,.5),inset 0 4px 8px rgba(255,255,255,.55),inset 0 -8px 14px rgba(0,63,42,.45);transition:transform .3s ease}
+.pfill{height:100%;width:0;min-width:26px;border-radius:999px;background:linear-gradient(90deg,#003F2A,#00A443 55%,#7be3a3);position:relative;transition:width .35s ease}
+.phead{position:absolute;right:-14px;top:50%;width:42px;height:42px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#d9ffe6,#7be3a3 30%,#00A443 64%,#006b34);box-shadow:0 4px 10px rgba(0,164,67,.45);transition:transform .3s ease;will-change:transform}
 .pfill.movendo .phead{transform:translateY(-50%) scaleX(1.28)}
 .phead .eye{position:absolute;top:13px;width:5px;height:12px;border-radius:999px;background:#fff}
 .phead .e1{left:14px}.phead .e2{right:14px}
