@@ -74,6 +74,14 @@ html[data-theme=light] #temaBtn{background:rgba(255,255,255,.8);border-color:rgb
 html[data-theme=light] #temaBtn .lua{color:#31584c}
 html[data-theme=light] #temaBtn .bolinha{left:3px}
 @media print{#temaBtn{display:none!important}}
+
+/* Tamanho da chave aprovado por Bruno no teste (31/12/2026): trilho acompanha a bolinha */
+#temaBtn{width:60px;height:32px;min-height:0;left:auto;bottom:auto}
+#temaBtn svg{top:7px;width:15px;height:15px}
+#temaBtn .sol{left:8px}
+#temaBtn .lua{right:8px}
+#temaBtn .bolinha{width:24px;height:24px;top:3px;left:33px}
+html[data-theme=light] #temaBtn .bolinha{left:3px}
 </style>
 <script>try{var t=localStorage.getItem('tema-visual');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
