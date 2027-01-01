@@ -122,7 +122,7 @@ html[data-theme=light] #temaBtn .bolinha{left:3px}
 <div class="priv">PRIVACIDADE: O PDF É PROCESSADO SÓ NESTE APARELHO, SEM ENVIO E SEM ARMAZENAMENTO. FUNCIONA OFFLINE. O ARQUIVO BAIXADO FICA NA SUA PASTA DE DOWNLOADS — APAGUE-O SE NÃO QUISER RASTRO NO APARELHO.</div>
 <main>
 <h1>Seu PDF dentro do limite do sistema corporativo</h1>
-<p class="sub">Primeiro ele tenta reduzir sem perder o texto. Se não couber, reduz como imagem, página a página, mirando o tamanho pedido.</p>
+<p class="sub">Primeiro ele tenta reduzir sem perder o texto. Se não couber, reduz como imagem, mirando o tamanho pedido.</p>
 
 <section id="s1" class="card">
 <div id="drop" tabindex="0" role="button" aria-label="Selecionar arquivo PDF">
@@ -576,7 +576,10 @@ async function finish(result,target){
   if(!result.unchanged)save();
 }
 async function run(){
-  const target=Math.max(50,+$("tg").value||980)*1000;
+  const tgVal=+$("tg").value;
+  if(!tgVal||tgVal<50||tgVal>50000){$("tg").setAttribute("aria-invalid","true");err($("err2"),"Informe o tamanho máximo entre 50 e 50.000 KB. Para o limite de 1 MB, use 980.");$("tg").focus();return}
+  $("tg").removeAttribute("aria-invalid");
+  const target=tgVal*1000;
   const color=$("col").checked;
   cancelled=false;
   show("s3");
