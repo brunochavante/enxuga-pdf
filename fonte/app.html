@@ -32,6 +32,7 @@ html:not([data-theme=light]) h1,#rt{color:#7be3a3}
 .btn{background:var(--g2);color:#fff;border:0;border-radius:10px;padding:14px 24px;font-weight:800;font-size:1rem;cursor:pointer;min-height:48px}
 .btn:hover{background:#008a38}.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.alt{background:transparent;color:var(--g1);border:2px solid var(--g1)}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.acoes .btn{width:100%;min-height:56px;padding:12px 10px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
 html:not([data-theme=light]) .btn.alt{color:#7be3a3;border-color:#7be3a3}
 .hide{display:none!important}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0}
 /* Bichinho que come o PDF e vira a barra de progresso (video de Bruno, 01/01/2027), na paleta verde do aplicativo */
@@ -162,7 +163,7 @@ html[data-theme=light] #temaBtn .bolinha{left:3px}
 <img id="prev" class="hide" alt="Prévia da primeira página do PDF final. Toque para ampliar e conferir a legibilidade.">
 <p id="prevhint" class="hint hide" style="text-align:center">Prévia da primeira página — toque na imagem para ampliar e conferir se o texto pequeno está legível.</p>
 <div id="rm2" class="warn hide"></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<div class="acoes">
 <button class="btn" id="dl">BAIXAR PDF</button>
 <button class="btn alt" id="again">Comprimir outro PDF</button></div>
 </section>
